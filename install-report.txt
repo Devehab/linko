@@ -1,6 +1,6 @@
 install one-liner test
 commit: 78cf7d08ee8e7757928900c58e1ededbf4a0f2f8
-date:   2026-12-07 18:25:45 UTC
+date:   2026-12-15 00:29:56 UTC
 
 command under test:
   curl -fsSL https://raw.githubusercontent.com/Devehab/linko/main/install.sh | bash
@@ -67,8 +67,34 @@ containers: failure
       go is still absent — good
     
     $ curl -fsSL .../install.sh | bash
-    curl: (22) The requested URL returned error: 403
-    [31merror: could not determine the latest version — set LINKO_VERSION[0m
+    curl: Failed writing body
+    [2mInstalling linko v0.3.0 (linux_amd64)[0m
+    [32m✓ linko installed to /usr/local/bin/linko[0m
+    
+    Next step:
+      linko init
+    
+    Before that you need a Cloudflare API token with BOTH permissions:
+      Zone     ->  DNS                ->  Edit
+      Account  ->  Cloudflare Tunnel  ->  Edit
+      Create it at https://dash.cloudflare.com/profile/api-tokens
+    
+    Full guide (install, token, commands, troubleshooting):
+    [32m  https://github.com/Devehab/linko/blob/main/GUIDE.md[0m
+      or run:  linko docs
+    [install exit 0]
+    
+    $ command -v linko
+    /usr/local/bin/linko
+    [exit 0]
+    $ linko --version
+    linko 0.3.0
+    [exit 0]
+    $ linko --help
+    [exit 0]
+    $ linko docs
+    [exit 0]
+    $ linko list  (must steer an unconfigured user to init)
 
 ### PASS ──────── debian:11 ────────
     ──────── debian:11 ────────
@@ -96,7 +122,7 @@ containers: failure
       go is still absent — good
     
     $ curl -fsSL .../install.sh | bash
-    curl: (23) Failed writing body
+    curl: (23) Failure writing output to destination
     [2mInstalling linko v0.3.0 (linux_amd64)[0m
     [32m✓ linko installed to /usr/local/bin/linko[0m
     
@@ -139,7 +165,7 @@ containers: failure
       go is still absent — good
     
     $ curl -fsSL .../install.sh | bash
-    curl: Failed writing body
+    curl: (23) Failure writing output to destination, passed 1370 returned 1114
     [2mInstalling linko v0.3.0 (linux_amd64)[0m
     [32m✓ linko installed to /usr/local/bin/linko[0m
     
@@ -184,16 +210,16 @@ containers: failure
     $ command -v linko
     [exit 1]
     $ linko --version
-    /Users/runner/work/_temp/af215d5b-4503-461b-a1c5-0c09eb766fc6.sh: line 20: linko: command not found
+    /Users/runner/work/_temp/9d2cabb1-3dd0-40a0-9aeb-2e60b0f6620d.sh: line 20: linko: command not found
     [exit 127]
     $ linko --help
-    /Users/runner/work/_temp/af215d5b-4503-461b-a1c5-0c09eb766fc6.sh: line 21: linko: command not found
+    /Users/runner/work/_temp/9d2cabb1-3dd0-40a0-9aeb-2e60b0f6620d.sh: line 21: linko: command not found
     [exit 127]
     $ linko docs
-    /Users/runner/work/_temp/af215d5b-4503-461b-a1c5-0c09eb766fc6.sh: line 22: linko: command not found
+    /Users/runner/work/_temp/9d2cabb1-3dd0-40a0-9aeb-2e60b0f6620d.sh: line 22: linko: command not found
     [exit 127]
     $ linko list  (must steer an unconfigured user to init)
-    /Users/runner/work/_temp/af215d5b-4503-461b-a1c5-0c09eb766fc6.sh: line 27: linko: command not found
+    /Users/runner/work/_temp/9d2cabb1-3dd0-40a0-9aeb-2e60b0f6620d.sh: line 27: linko: command not found
     [exit 1]
 
 ### PASS ──────── opensuse/leap:latest ────────
@@ -210,34 +236,8 @@ containers: failure
       go is still absent — good
     
     $ curl -fsSL .../install.sh | bash
-    curl: Failed writing body
-    [2mInstalling linko v0.3.0 (linux_amd64)[0m
-    [32m✓ linko installed to /usr/local/bin/linko[0m
-    
-    Next step:
-      linko init
-    
-    Before that you need a Cloudflare API token with BOTH permissions:
-      Zone     ->  DNS                ->  Edit
-      Account  ->  Cloudflare Tunnel  ->  Edit
-      Create it at https://dash.cloudflare.com/profile/api-tokens
-    
-    Full guide (install, token, commands, troubleshooting):
-    [32m  https://github.com/Devehab/linko/blob/main/GUIDE.md[0m
-      or run:  linko docs
-    [install exit 0]
-    
-    $ command -v linko
-    /usr/local/bin/linko
-    [exit 0]
-    $ linko --version
-    linko 0.3.0
-    [exit 0]
-    $ linko --help
-    [exit 0]
-    $ linko docs
-    [exit 0]
-    $ linko list  (must steer an unconfigured user to init)
+    curl: (22) The requested URL returned error: 403
+    [31merror: could not determine the latest version — set LINKO_VERSION[0m
 
 ### PASS ──────── rockylinux/rockylinux:9 ────────
     ──────── rockylinux/rockylinux:9 ────────
@@ -265,7 +265,7 @@ containers: failure
       go is still absent — good
     
     $ curl -fsSL .../install.sh | bash
-    curl: (23) Failed writing body
+    curl: (23) Failure writing output to destination
     [2mInstalling linko v0.3.0 (linux_amd64)[0m
     [32m✓ linko installed to /usr/local/bin/linko[0m
     
@@ -308,8 +308,33 @@ containers: failure
       go is still absent — good
     
     $ curl -fsSL .../install.sh | bash
-    curl: (22) The requested URL returned error: 403
-    [31merror: could not determine the latest version — set LINKO_VERSION[0m
+    [2mInstalling linko v0.3.0 (linux_amd64)[0m
+    [32m✓ linko installed to /usr/local/bin/linko[0m
+    
+    Next step:
+      linko init
+    
+    Before that you need a Cloudflare API token with BOTH permissions:
+      Zone     ->  DNS                ->  Edit
+      Account  ->  Cloudflare Tunnel  ->  Edit
+      Create it at https://dash.cloudflare.com/profile/api-tokens
+    
+    Full guide (install, token, commands, troubleshooting):
+    [32m  https://github.com/Devehab/linko/blob/main/GUIDE.md[0m
+      or run:  linko docs
+    [install exit 0]
+    
+    $ command -v linko
+    /usr/local/bin/linko
+    [exit 0]
+    $ linko --version
+    linko 0.3.0
+    [exit 0]
+    $ linko --help
+    [exit 0]
+    $ linko docs
+    [exit 0]
+    $ linko list  (must steer an unconfigured user to init)
 
 ### PASS ──────── ubuntu-latest ────────
     ──────── ubuntu-latest ────────
@@ -353,7 +378,7 @@ containers: failure
     
     [exit 0]
 
-### PASS ──────── windows-latest ────────
+### FAIL ──────── windows-latest ────────
     ──────── windows-latest ────────
     uname: MINGW64_NT-10.0-26100 x86_64
       curl  /ucrt64/bin/curl
@@ -364,36 +389,20 @@ containers: failure
     $ curl -fsSL .../install.sh | bash
     curl: Failed writing body
     [2mInstalling linko v0.3.0 (windows_amd64)[0m
-    [32m✓ linko installed to /c/Users/runneradmin/.local/bin/linko.exe[0m
-    
-    [2mcreated .bashrc with /c/Users/runneradmin/.local/bin on PATH[0m
-    
-    Next steps:
-      exec $SHELL       # reload your shell once
-      linko init
-    
-    Before that you need a Cloudflare API token with BOTH permissions:
-      Zone     ->  DNS                ->  Edit
-      Account  ->  Cloudflare Tunnel  ->  Edit
-      Create it at https://dash.cloudflare.com/profile/api-tokens
-    
-    Full guide (install, token, commands, troubleshooting):
-    [32m  https://github.com/Devehab/linko/blob/main/GUIDE.md[0m
-      or run:  linko docs
-    [install exit 0]
+    [31merror: extracting /tmp/tmp.A0JHP0CMwt/linko_0.3.0_windows_amd64.zip needs unzip, or a tar that understands zip[0m
+    [install exit 1]
     
     $ command -v linko
-    /c/Users/runneradmin/.local/bin/linko
-    [exit 0]
+    [exit 1]
     $ linko --version
-    linko 0.3.0
-    [exit 0]
+    D:\a\_temp\b26f160c-860e-40f2-ad6b-af41a1aa392c.sh: line 20: linko: command not found
+    [exit 127]
     $ linko --help
-    [exit 0]
+    D:\a\_temp\b26f160c-860e-40f2-ad6b-af41a1aa392c.sh: line 21: linko: command not found
+    [exit 127]
     $ linko docs
-    [exit 0]
+    D:\a\_temp\b26f160c-860e-40f2-ad6b-af41a1aa392c.sh: line 22: linko: command not found
+    [exit 127]
     $ linko list  (must steer an unconfigured user to init)
-    
-    Error: linko is not set up yet — run `linko init` first
-    
-    [exit 0]
+    D:\a\_temp\b26f160c-860e-40f2-ad6b-af41a1aa392c.sh: line 27: linko: command not found
+    [exit 1]
